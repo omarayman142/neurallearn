@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeuralLearn · Pro Edition</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/app.js" type="module"></script>
+</head>
+<body>
+  <aside class="sidebar" id="settings">
+    <a class="brand" href="/"><span class="brand-icon" aria-hidden="true">✦</span><span>Neural<span class="muted">Learn</span><small>Pro Edition</small></span></a>
+    <div class="sidebar-content">
+      <section id="level-field">
+        <h2>Target Level</h2>
+        <div class="level-control" role="group" aria-label="Target level">
+          <button type="button" data-level="beginner" aria-pressed="true">Beginner</button>
+          <button type="button" data-level="intermediate" aria-pressed="false">Intermediate</button>
+          <button type="button" data-level="expert" aria-pressed="false">Expert</button>
+        </div>
+        <input id="level" type="hidden" value="beginner">
+      </section>
+      <section id="ai-options">
+        <h2>Analysis Depth</h2>
+        <div class="depth-control" role="group" aria-label="Analysis depth">
+          <button type="button" data-depth="fast" aria-pressed="false">Fast</button>
+          <button type="button" data-depth="balanced" aria-pressed="true">Balanced</button>
+          <button type="button" data-depth="deep" aria-pressed="false">Deep</button>
+        </div>
+        <input id="depth" type="hidden" value="balanced">
+        <h2 class="features-heading">✧ Smart Features</h2>
+        <div class="features">
+          <label>Interactive Quizzes <input type="checkbox" name="feature" value="quiz" role="switch"></label>
+          <label>Architecture Diagrams <input type="checkbox" name="feature" value="diagram" role="switch"></label>
+          <label>Concept Graphs <input type="checkbox" name="feature" value="concept_graph" role="switch"></label>
+          <label>Code Examples <input type="checkbox" name="feature" value="code" role="switch"></label>
+          <label>Study Roadmaps <input type="checkbox" name="feature" value="study_plan" role="switch"></label>
+        </div>
+      </section>
+      <details id="library">
+        <summary>Source library</summary>
+        <p id="library-count">Loading indexed materials…</p>
+        <ul id="materials"></ul>
+      </details>
+    </div>
+    <details class="connection">
+      <summary>⚙ Advanced Settings</summary>
+      <label>Explanation mode<select id="mode" class="form-select">
+          <option>explain</option>
+          <option>summarize</option>
+          <option>teach</option>
+          <option>revise</option>
+        </select>
+      </label>
+      <div id="status" role="status">Checking services…</div>
+      <button type="button" id="refresh" class="link-button">Refresh status</button>
+    </details>
+  </aside>
+  <main class="container-fluid">
+    <div class="topbar">
+      <button class="menu" id="sidebar-toggle" type="button" aria-controls="settings" aria-expanded="true" aria-label="Toggle settings">☰</button>
+    </div>
+    <div class="conversation">
+      <header class="hero" id="hero">
+        <div class="orb" aria-hidden="true">✧</div>
+        <h1>What do you want to <span>master</span> today?</h1>
+        <p>An intelligent learning environment that adapts to your level. Ask questions, generate interactive diagrams, and test your knowledge.</p>
+        <div class="suggestions" aria-label="Suggested prompts">
+          <button type="button" data-query="Explain Neural Networks architecture">
+            <span aria-hidden="true">◇</span>
+            <strong>Explain Neural Networks architecture</strong>
+            <small>Try this →</small>
+          </button>
+          <button type="button" data-query="Write a React component for a dashboard" data-tool="ask">
+            <span aria-hidden="true">‹/›</span>
+            <strong>Write a React component for a dashboard</strong>
+            <small>Try this →</small>
+          </button>
+          <button type="button" data-query="How does backpropagation work?">
+            <span aria-hidden="true">ϟ</span>
+            <strong>How does backpropagation work?</strong>
+            <small>Try this →</small>
+          </button>
+        </div>
+      </header>
+      <div id="message" hidden></div>
+      <p id="feedback" role="status" aria-live="polite" hidden></p>
+      <section id="results" aria-label="Study results"></section>
+    </div>
+    <form id="ask" class="composer">
+      <div class="composer-controls">
+        <label>Tool <select id="tool" class="form-select">
+            <option value="search">Search sources</option>
+            <option value="ask">AI tutor</option>
+            <option value="quiz">Quiz from notes</option>
+          </select>
+        </label>
+        <label id="source-field">Source <select id="source" class="form-select">
+            <option value="">All sources</option>
+          </select>
+        </label>
+      </div>
+      <div class="composer-input">
+        <label id="ask-title" class="sr-only" for="query">Message NeuralLearn</label>
+        <textarea id="query" class="form-control" minlength="2" maxlength="2000" rows="1"
+          placeholder="Message NeuralLearn…" required></textarea>
+        <button class="btn" id="submit" type="submit" aria-label="Send message">↑</button>
+      </div>
+      <p>Verify important academic information against the original sources.</p>
+    </form>
+  </main>
+</body>
+</html>
